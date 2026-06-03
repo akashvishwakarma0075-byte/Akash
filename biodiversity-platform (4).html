@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VanaSamvad — Digital Biodiversity & Traditional Knowledge Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Serif+Devanagari:wght@300;400;600&family=DM+Mono:wght@300;400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --moss: #2d5a3d;
+    --leaf: #4a8c5c;
+    --sage: #7db894;
+    --mist: #b8d4c2;
+    --cream: #f5efe6;
+    --parchment: #e8dcc8;
+    --saffron: #d4821a;
+    --turmeric: #e8a825;
+    --ochre: #c96b2a;
+    --clay: #8b4513;
+    --dusk: #2c3e5a;
+    --mountain: #4a6080;
+    --snow: #f0f4f8;
+    --ink: #1a1a14;
+    --warm-white: #faf7f2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--ink);
+    font-family: 'Libre Baskerville', serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26, 58, 42, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(125, 184, 148, 0.2);
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .nav-logo {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--turmeric), var(--saffron));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--cream); letter-spacing: 0.02em;
+  }
+  .nav-sub {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 0.65rem; color: var(--sage); letter-spacing: 0.08em;
+    display: block; line-height: 1;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: var(--mist); text-decoration: none;
+    font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--turmeric); }
+  .nav-cta {
+    background: var(--saffron);
+    color: var(--forest) !important;
+    padding: 0.4rem 1.2rem !important;
+    border-radius: 2px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--turmeric) !important; color: var(--forest) !important; }
+
+  /* ─── HERO ────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: var(--forest);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(74,140,92,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212,130,26,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 80% at 90% 10%, rgba(44,62,90,0.3) 0%, transparent 60%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M30 0 L35 10 L30 5 L25 10 Z M30 60 L35 50 L30 55 L25 50 Z M0 30 L10 25 L5 30 L10 35 Z M60 30 L50 25 L55 30 L50 35 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Animated leaves */
+  .leaf-float {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50% 0 50% 0;
+    background: var(--leaf);
+    opacity: 0.4;
+    animation: floatLeaf linear infinite;
+  }
+  @keyframes floatLeaf {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 4rem;
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    width: 100%;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(212,130,26,0.15);
+    border: 1px solid rgba(212,130,26,0.4);
+    color: var(--turmeric);
+    padding: 0.3rem 0.8rem; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeSlideUp 0.8s ease both;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+    line-height: 1.1; font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    animation: fadeSlideUp 0.8s ease 0.1s both;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--sage);
+  }
+  .hero-devanagari {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 1.4rem; font-weight: 300;
+    color: var(--mist); opacity: 0.7;
+    margin-bottom: 1.5rem; display: block;
+    animation: fadeSlideUp 0.8s ease 0.2s both;
+  }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.8;
+    color: var(--mist); opacity: 0.85;
+    max-width: 520px; margin-bottom: 2.5rem;
+    animation: fadeSlideUp 0.8s ease 0.3s both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeSlideUp 0.8s ease 0.4s both;
+  }
+  .btn-primary {
+    background: var(--saffron); color: var(--forest);
+    padding: 0.85rem 2rem; border: none; cursor: pointer;
+    font-family: 'DM Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    border-radius: 2px;
+    transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--turmeric); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--mist);
+    padding: 0.85rem 2rem; border: 1px solid rgba(184,212,194,0.4);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace; font-size: 0.8rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: 2px;
+    transition: all 0.3s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--sage); color: var(--cream); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: rgba(125,184,148,0.1);
+    border: 1px solid rgba(125,184,148,0.15);
+    border-radius: 4px; overflow: hidden;
+    animation: fadeSlideUp 0.8s ease 0.5s both;
+  }
+  .stat-box {
+    background: rgba(26,58,42,0.8);
+    padding: 1.5rem; text-align: center;
+    border: 1px solid rgba(125,184,148,0.08);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--turmeric); display: block; line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--sage);
+  }
+
+  .hero-visual {
+    position: relative; animation: fadeSlideUp 0.8s ease 0.3s both;
+  }
+  .map-card {
+    background: rgba(45, 90, 61, 0.4);
+    border: 1px solid rgba(125,184,148,0.2);
+    border-radius: 8px; padding: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .map-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+  }
+  .map-card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--sage);
+  }
+  .map-live {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    color: var(--turmeric);
+  }
+  .map-live::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--turmeric);
+    animation: pulse 1.5s ease infinite;
+  }
+
+  /* SVG Map of Northern India */
+  .india-map-wrap {
+    width: 100%; aspect-ratio: 1.2;
+    position: relative; overflow: hidden;
+    border-radius: 4px;
+  }
+  .india-map-wrap svg { width: 100%; height: 100%; }
+
+  .region {
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .region:hover { filter: brightness(1.4); }
+  .region-dot {
+    animation: regionPulse 2s ease infinite;
+  }
+  @keyframes regionPulse {
+    0%,100%{r:4;opacity:0.9} 50%{r:7;opacity:0.5}
+  }
+
+  .floating-card {
+    position: absolute;
+    background: rgba(26,58,42,0.95);
+    border: 1px solid rgba(212,130,26,0.3);
+    border-radius: 6px; padding: 0.75rem 1rem;
+    backdrop-filter: blur(8px);
+    min-width: 140px;
+  }
+  .fc-top { top: 10%; right: -5%; }
+  .fc-bottom { bottom: 15%; left: -8%; }
+  .fc-species { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: var(--cream); font-style: italic; }
+  .fc-meta { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: var(--sage); letter-spacing: 0.06em; margin-top: 0.2rem; }
+  .fc-badge {
+    display: inline-block; background: rgba(212,130,26,0.2);
+    color: var(--turmeric); padding: 0.15rem 0.5rem;
+    border-radius: 2px; font-size: 0.55rem;
+    font-family: 'DM Mono', monospace; letter-spacing: 0.08em;
+    margin-top: 0.35rem;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity:0; transform: translateY(24px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION SHARED ──────────────────────────────── */
+  section { padding: 6rem 4rem; }
+  .container { max-width: 1300px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--saffron);
+    display: block; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+    line-height: 1.15; color: var(--forest);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--moss); }
+  .section-desc {
+    font-size: 1rem; line-height: 1.8; color: #4a5a45;
+    max-width: 580px; margin-bottom: 3rem;
+  }
+
+  /* ─── ABOUT / MISSION BAND ────────────────────────── */
+  .mission-band {
+    background: var(--forest);
+    padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .mission-band::before {
+    content: 'वनसंवाद';
+    position: absolute; right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 18rem; font-weight: 600;
+    color: rgba(255,255,255,0.02);
+    line-height: 1; pointer-events: none;
+  }
+  .mission-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: center;
+  }
+  .mission-emblem {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  }
+  .emblem-circle {
+    width: 160px; height: 160px;
+    border: 2px solid rgba(212,130,26,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .emblem-circle::before {
+    content: '';
+    position: absolute; inset: 8px;
+    border: 1px solid rgba(125,184,148,0.3);
+    border-radius: 50%;
+  }
+  .emblem-icon { font-size: 3.5rem; }
+  .emblem-text {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 1.1rem; color: var(--sage); text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .mission-pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .pillar {
+    padding: 1.5rem;
+    border: 1px solid rgba(125,184,148,0.15);
+    border-top: 3px solid var(--saffron);
+    border-radius: 2px;
+  }
+  .pillar-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: rgba(212,130,26,0.3); display: block;
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .pillar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .pillar-text {
+    font-size: 0.82rem; line-height: 1.7; color: var(--sage);
+  }
+
+  /* ─── FEATURES ────────────────────────────────────── */
+  .features { background: var(--cream); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  }
+  .feature-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(45,90,61,0.1);
+    border-radius: 4px; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--moss), var(--saffron));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,58,42,0.12); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.25rem;
+  }
+  .ic-green { background: rgba(74,140,92,0.12); }
+  .ic-saffron { background: rgba(212,130,26,0.12); }
+  .ic-blue { background: rgba(74,96,128,0.12); }
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--forest); margin-bottom: 0.75rem;
+  }
+  .feature-text {
+    font-size: 0.88rem; line-height: 1.75; color: #5a6a55;
+  }
+  .feature-tags {
+    display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1.25rem;
+  }
+  .ftag {
+    background: rgba(45,90,61,0.08); color: var(--moss);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── REGIONS ──────────────────────────────────────── */
+  .regions { background: var(--warm-white); }
+  .regions-layout {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start;
+  }
+  .region-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .region-item {
+    display: flex; align-items: center; gap: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(45,90,61,0.08);
+    border-radius: 4px; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .region-item:hover, .region-item.active {
+    background: var(--forest); border-color: transparent;
+  }
+  .region-item:hover .ri-name, .region-item.active .ri-name { color: var(--cream); }
+  .region-item:hover .ri-meta, .region-item.active .ri-meta { color: var(--sage); }
+  .region-item:hover .ri-count, .region-item.active .ri-count { color: var(--turmeric); }
+  .ri-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(74,140,92,0.1); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .ri-info { flex: 1; }
+  .ri-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--forest); }
+  .ri-meta { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; color: #7a8a75; margin-top: 0.2rem; }
+  .ri-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900; color: var(--moss);
+  }
+  .ri-count span { font-family: 'DM Mono', monospace; font-size: 0.55rem; display: block; text-align: right; color: #7a8a75; }
+
+  .region-detail-card {
+    background: var(--forest); border-radius: 6px; padding: 2rem;
+    color: var(--cream); position: sticky; top: 80px;
+  }
+  .rdc-header { margin-bottom: 1.5rem; }
+  .rdc-state {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--cream);
+  }
+  .rdc-sub { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--sage); letter-spacing: 0.1em; }
+  .rdc-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin: 1.5rem 0;
+  }
+  .rdc-stat { background: rgba(255,255,255,0.05); padding: 0.75rem; border-radius: 3px; }
+  .rdc-stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--turmeric); }
+  .rdc-stat-label { font-family: 'DM Mono', monospace; font-size: 0.58rem; color: var(--sage); letter-spacing: 0.08em; }
+  .rdc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .rdc-tag {
+    background: rgba(125,184,148,0.15); color: var(--sage);
+    padding: 0.3rem 0.7rem; border-radius: 2px;
+    font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.06em;
+    border: 1px solid rgba(125,184,148,0.2);
+  }
+  .species-preview { margin-top: 1.5rem; }
+  .sp-title { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; color: var(--sage); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .sp-list { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sp-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .sp-name { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-style: italic; color: var(--mist); }
+  .sp-common { font-family: 'DM Mono', monospace; font-size: 0.55rem; color: var(--sage); }
+  .sp-status {
+    font-family: 'DM Mono', monospace; font-size: 0.55rem;
+    padding: 0.15rem 0.5rem; border-radius: 2px;
+  }
+  .st-vu { background: rgba(232,168,37,0.2); color: var(--turmeric); }
+  .st-en { background: rgba(201,107,42,0.2); color: var(--ochre); }
+  .st-lc { background: rgba(74,140,92,0.2); color: var(--sage); }
+
+  /* ─── TK MODULE ────────────────────────────────────── */
+  .tk-module { background: var(--parchment); }
+  .tk-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  }
+  .tk-card {
+    background: var(--warm-white); border-radius: 4px;
+    padding: 2rem; border: 1px solid rgba(139,69,19,0.1);
+    position: relative; overflow: hidden;
+  }
+  .tk-card::after {
+    content: attr(data-category);
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 0.75rem; color: rgba(139,69,19,0.25);
+    letter-spacing: 0.05em;
+  }
+  .tk-card-category {
+    font-family: 'DM Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .tk-card-category::before { content: '⬡'; font-size: 0.7rem; }
+  .tk-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+  .tk-card-desc { font-size: 0.85rem; line-height: 1.75; color: #5a5040; }
+  .tk-meta {
+    display: flex; gap: 1.5rem; margin-top: 1.25rem;
+    padding-top: 1.25rem; border-top: 1px solid rgba(139,69,19,0.1);
+  }
+  .tk-meta-item { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #7a6a55; }
+  .tk-meta-item strong { display: block; color: var(--clay); font-size: 0.75rem; }
+
+  /* ─── COMMUNITY ────────────────────────────────────── */
+  .community { background: var(--warm-white); }
+  .community-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .comm-card {
+    background: var(--forest); border-radius: 4px; padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .comm-card:hover { transform: translateY(-4px); }
+  .comm-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--moss), var(--leaf));
+    margin: 0 auto 1rem; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 1.5rem; border: 2px solid rgba(212,130,26,0.3);
+  }
+  .comm-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream); margin-bottom: 0.25rem; }
+  .comm-role { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; color: var(--sage); margin-bottom: 0.75rem; }
+  .comm-contrib { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--turmeric); }
+  .comm-bar {
+    height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px;
+    margin-top: 0.5rem; overflow: hidden;
+  }
+  .comm-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--saffron), var(--turmeric));
+    border-radius: 2px;
+  }
+
+  /* ─── UPLOAD SECTION ──────────────────────────────── */
+  .upload-section { background: var(--cream); }
+  .upload-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .upload-form {
+    background: var(--warm-white); border: 2px dashed rgba(45,90,61,0.2);
+    border-radius: 6px; padding: 2.5rem;
+    transition: border-color 0.3s;
+  }
+  .upload-form:hover { border-color: var(--sage); }
+  .upload-form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--forest); margin-bottom: 0.5rem;
+  }
+  .upload-form-sub { font-size: 0.85rem; color: #7a8a75; margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--moss); display: block; margin-bottom: 0.4rem;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 0.65rem 0.85rem;
+    border: 1px solid rgba(45,90,61,0.2);
+    border-radius: 3px; font-family: 'Libre Baskerville', serif;
+    font-size: 0.88rem; color: var(--forest); background: var(--warm-white);
+    transition: border-color 0.3s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none; border-color: var(--moss);
+    box-shadow: 0 0 0 3px rgba(45,90,61,0.08);
+  }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .upload-drop {
+    border: 2px dashed rgba(45,90,61,0.2); border-radius: 4px;
+    padding: 2rem; text-align: center; cursor: pointer;
+    transition: all 0.3s;
+  }
+  .upload-drop:hover { border-color: var(--sage); background: rgba(74,140,92,0.04); }
+  .upload-drop-icon { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+  .upload-drop-text { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: #7a8a75; letter-spacing: 0.06em; }
+  .btn-submit {
+    width: 100%; background: var(--forest); color: var(--cream);
+    padding: 0.9rem; border: none; cursor: pointer;
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 3px; margin-top: 1rem;
+    transition: all 0.3s;
+  }
+  .btn-submit:hover { background: var(--moss); }
+
+  .upload-info { padding: 1rem 0; }
+  .info-block { margin-bottom: 2rem; }
+  .info-block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--forest); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .info-list { list-style: none; }
+  .info-list li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    padding: 0.5rem 0; border-bottom: 1px solid rgba(45,90,61,0.08);
+    font-size: 0.88rem; color: #5a6a55; line-height: 1.6;
+  }
+  .info-list li::before { content: '✦'; color: var(--saffron); font-size: 0.6rem; margin-top: 0.3rem; flex-shrink: 0; }
+
+  /* ─── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    padding: 4rem;
+  }
+  .footer-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand { }
+  .footer-logo {
+    display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;
+  }
+  .footer-logo-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--turmeric), var(--saffron));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--cream); font-weight: 700; }
+  .footer-tagline { font-size: 0.82rem; color: #6a7a65; line-height: 1.7; max-width: 280px; }
+  .footer-col-title {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 1rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.5rem; }
+  .footer-links a {
+    color: #6a7a65; text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--mist); }
+  .footer-bottom {
+    max-width: 1300px; margin: 0 auto; padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #4a5a45; letter-spacing: 0.06em; }
+  .footer-partners { display: flex; gap: 1.5rem; align-items: center; }
+  .partner-badge {
+    font-family: 'DM Mono', monospace; font-size: 0.58rem;
+    color: #4a5a45; letter-spacing: 0.06em;
+    border: 1px solid #2a3a25; padding: 0.3rem 0.6rem; border-radius: 2px;
+  }
+
+  /* ─── TICKER ───────────────────────────────────────── */
+  .ticker-bar {
+    background: var(--saffron);
+    padding: 0.5rem 0; overflow: hidden;
+  }
+  .ticker-inner {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    padding: 0 3rem;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    color: var(--forest); letter-spacing: 0.06em;
+    display: inline-flex; align-items: center; gap: 0.75rem;
+  }
+  .ticker-sep { color: var(--clay); opacity: 0.5; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── RESPONSIVE ────────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .mission-grid, .regions-layout, .upload-layout, .tk-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .community-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .mission-pillars { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating leaves -->
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const hero = document.querySelector('.hero');
+    for (let i = 0; i < 12; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf-float';
+      leaf.style.left = Math.random() * 100 + '%';
+      leaf.style.animationDuration = (8 + Math.random() * 12) + 's';
+      leaf.style.animationDelay = (Math.random() * 10) + 's';
+      leaf.style.width = leaf.style.height = (4 + Math.random() * 6) + 'px';
+      leaf.style.opacity = (0.1 + Math.random() * 0.3).toString();
+      hero.appendChild(leaf);
+    }
+  });
+</script>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">🌿</div>
+    <div>
+      <span class="nav-title">VanaSamvad</span>
+      <span class="nav-sub">वनसंवाद — Biodiversity Platform</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#regions">Regions</a></li>
+    <li><a href="#species">Species</a></li>
+    <li><a href="#knowledge">Traditional Knowledge</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#contribute">Contribute</a></li>
+    <li><a href="#contribute" class="nav-cta">Register</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-bar" style="margin-top:64px">
+  <div class="ticker-inner">
+    <span class="ticker-item">🌱 New species recorded: <em>Podophyllum hexandrum</em> — Uttarakhand <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">📍 42 new traditional healers onboarded from Himachal Pradesh <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🦅 Snow Leopard sighting confirmed — Spiti Valley, HP <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">📚 TK documentation milestone: 10,000 entries verified <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🌿 New species recorded: <em>Podophyllum hexandrum</em> — Uttarakhand <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">📍 42 new traditional healers onboarded from Himachal Pradesh <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">🦅 Snow Leopard sighting confirmed — Spiti Valley, HP <span class="ticker-sep">|</span></span>
+    <span class="ticker-item">📚 TK documentation milestone: 10,000 entries verified <span class="ticker-sep">|</span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Community-Powered · Northern India & UTs</div>
+      <h1 class="hero-headline">Every <em>leaf</em>, every<br>root, every voice</h1>
+      <span class="hero-devanagari">प्रकृति और ज्ञान का संगम</span>
+      <p class="hero-desc">A living digital archive where communities, researchers, and traditional knowledge holders co-create India's most comprehensive biodiversity record across the Himalayan, Indo-Gangetic, and Thar ecosystems.</p>
+      <div class="hero-actions">
+        <a href="#contribute" class="btn-primary">Contribute Your Knowledge</a>
+        <a href="#regions" class="btn-outline">Explore the Map</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="map-card">
+        <div class="map-card-header">
+          <span class="map-card-title">Live Biodiversity Map — N. India</span>
+          <span class="map-live">Live Updates</span>
+        </div>
+        <div class="india-map-wrap">
+          <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background -->
+            <rect width="340" height="300" fill="#0d2218" rx="4"/>
+            <!-- Grid lines -->
+            <g stroke="#1a3a2a" stroke-width="0.5">
+              <line x1="0" y1="60" x2="340" y2="60"/>
+              <line x1="0" y1="120" x2="340" y2="120"/>
+              <line x1="0" y1="180" x2="340" y2="180"/>
+              <line x1="0" y1="240" x2="340" y2="240"/>
+              <line x1="60" y1="0" x2="60" y2="300"/>
+              <line x1="120" y1="0" x2="120" y2="300"/>
+              <line x1="180" y1="0" x2="180" y2="300"/>
+              <line x1="240" y1="0" x2="240" y2="300"/>
+              <line x1="300" y1="0" x2="300" y2="300"/>
+            </g>
+            <!-- J&K outline (schematic) -->
+            <path d="M60,20 L90,15 L130,25 L150,45 L140,75 L120,85 L100,80 L80,70 L60,55 Z" 
+                  fill="#1a4a2e" stroke="#2d7a4e" stroke-width="1.5" class="region"/>
+            <!-- Himachal -->
+            <path d="M130,25 L170,20 L195,35 L195,65 L175,80 L150,85 L140,75 L150,45 Z" 
+                  fill="#1e5535" stroke="#2d7a4e" stroke-width="1.5" class="region"/>
+            <!-- Uttarakhand -->
+            <path d="M195,35 L240,30 L260,50 L255,80 L230,90 L195,85 L175,80 L195,65 Z" 
+                  fill="#1a4a2e" stroke="#2d7a4e" stroke-width="1.5" class="region"/>
+            <!-- Punjab -->
+            <path d="M80,70 L100,80 L120,85 L130,110 L110,120 L80,115 L65,95 Z" 
+                  fill="#1c5030" stroke="#2d7a4e" stroke-width="1.5" class="region"/>
+            <!-- Haryana -->
+            <path d="M120,85 L150,85 L165,100 L165,130 L145,140 L130,130 L130,110 Z" 
+                  fill="#1e5535" stroke="#2d7a4e" stroke-width="1.5" class="region"/>
+            <!-- Delhi -->
+            <path d="M155,105 L170,100 L178,112 L168,125 L155,120 Z" 
+                  fill="#2d7a4e" stroke="#4a8c5c" stroke-width="1.5" class="region"/>
+            <!-- UP schematic -->
+            <path d="M165,100 L255,80 L290,100 L295,140 L260,160 L200,165 L165,145 L165,130 Z" 
+                  fill="#1a4028" stroke="#2d7a4e" stroke-width="1.5" class="region"/>
+            <!-- Rajasthan schematic -->
+            <path d="M65,95 L80,115 L110,120 L130,130 L145,140 L155,175 L130,210 L90,220 L50,200 L35,160 L40,120 Z" 
+                  fill="#1c3a25" stroke="#2d5a35" stroke-width="1.5" class="region"/>
+            <!-- Ladakh -->
+            <path d="M60,20 L60,55 L80,70 L65,95 L40,90 L20,70 L20,30 L40,20 Z" 
+                  fill="#152d20" stroke="#1e4a2e" stroke-width="1.5" class="region"/>
+            <!-- Chandigarh (UT) -->
+            <circle cx="125" cy="95" r="5" fill="#d4821a" opacity="0.8" class="region"/>
+            <!-- DNH schematic (small UT indicator near Rajasthan border) -->
+            <circle cx="75" cy="210" r="4" fill="#d4821a" opacity="0.6"/>
+
+            <!-- Biodiversity hotspot pulses -->
+            <circle cx="100" cy="50" r="4" fill="#4a8c5c" opacity="0.9" class="region-dot" style="animation-delay:0s"/>
+            <circle cx="215" cy="55" r="4" fill="#4a8c5c" opacity="0.9" class="region-dot" style="animation-delay:0.5s"/>
+            <circle cx="160" cy="112" r="3" fill="#d4821a" opacity="1" class="region-dot" style="animation-delay:1s"/>
+            <circle cx="240" cy="120" r="4" fill="#4a8c5c" opacity="0.9" class="region-dot" style="animation-delay:1.5s"/>
+            <circle cx="90" cy="175" r="3" fill="#e8a825" opacity="0.8" class="region-dot" style="animation-delay:2s"/>
+            <circle cx="270" cy="130" r="3" fill="#4a8c5c" opacity="0.9" class="region-dot" style="animation-delay:0.8s"/>
+            <circle cx="50" cy="55" r="3" fill="#7db894" opacity="0.7" class="region-dot" style="animation-delay:1.2s"/>
+
+            <!-- Connection lines -->
+            <line x1="100" y1="50" x2="215" y2="55" stroke="#2d7a4e" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.5"/>
+            <line x1="215" y1="55" x2="240" y2="120" stroke="#2d7a4e" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.5"/>
+            <line x1="100" y1="50" x2="160" y2="112" stroke="#d4821a" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+
+            <!-- Labels -->
+            <text x="80" y="48" fill="#7db894" font-size="7" font-family="serif" font-style="italic">J&K</text>
+            <text x="150" y="35" fill="#7db894" font-size="7" font-family="serif" font-style="italic">HP</text>
+            <text x="210" y="45" fill="#7db894" font-size="7" font-family="serif" font-style="italic">UK</text>
+            <text x="83" y="100" fill="#7db894" font-size="7" font-family="serif">Pb</text>
+            <text x="125" y="115" fill="#7db894" font-size="7" font-family="serif">HR</text>
+            <text x="156" y="115" fill="#d4821a" font-size="6" font-family="serif" font-weight="bold">DL</text>
+            <text x="210" y="135" fill="#7db894" font-size="7" font-family="serif" font-style="italic">UP</text>
+            <text x="70" y="165" fill="#7db894" font-size="7" font-family="serif" font-style="italic">RJ</text>
+            <text x="22" y="60" fill="#5a7a6a" font-size="6" font-family="serif" font-style="italic">Ladakh</text>
+
+            <!-- Legend -->
+            <g transform="translate(190, 190)">
+              <rect width="130" height="90" rx="3" fill="rgba(0,0,0,0.4)" stroke="#1a3a2a"/>
+              <text x="8" y="16" fill="#4a8c5c" font-size="6" font-family="monospace">LEGEND</text>
+              <circle cx="16" cy="28" r="3" fill="#4a8c5c"/>
+              <text x="24" y="31" fill="#7db894" font-size="6" font-family="monospace">Flora Hotspot</text>
+              <circle cx="16" cy="42" r="3" fill="#d4821a"/>
+              <text x="24" y="45" fill="#7db894" font-size="6" font-family="monospace">Urban TK Node</text>
+              <circle cx="16" cy="56" r="3" fill="#e8a825"/>
+              <text x="24" y="59" fill="#7db894" font-size="6" font-family="monospace">Medicinal Zone</text>
+              <circle cx="16" cy="70" r="3" fill="#d4821a" opacity="0.8"/>
+              <text x="24" y="73" fill="#7db894" font-size="6" font-family="monospace">UT Territory</text>
+            </g>
+
+            <!-- Stats bar -->
+            <rect x="10" y="255" width="320" height="35" rx="3" fill="rgba(0,0,0,0.3)"/>
+            <text x="20" y="268" fill="#d4821a" font-size="8" font-family="monospace">12,847</text>
+            <text x="20" y="280" fill="#4a8c5c" font-size="5.5" font-family="monospace">SPECIES</text>
+            <text x="90" y="268" fill="#d4821a" font-size="8" font-family="monospace">4,201</text>
+            <text x="90" y="280" fill="#4a8c5c" font-size="5.5" font-family="monospace">TK ENTRIES</text>
+            <text x="160" y="268" fill="#d4821a" font-size="8" font-family="monospace">892</text>
+            <text x="160" y="280" fill="#4a8c5c" font-size="5.5" font-family="monospace">CONTRIBUTORS</text>
+            <text x="240" y="268" fill="#d4821a" font-size="8" font-family="monospace">14 UTs</text>
+            <text x="240" y="280" fill="#4a8c5c" font-size="5.5" font-family="monospace">STATES/UTs</text>
+          </svg>
+        </div>
+
+        <div class="floating-card fc-top">
+          <div class="fc-species">Rhododendron arboreum</div>
+          <div class="fc-meta">Uttarakhand · 2,400m alt.</div>
+          <div class="fc-badge">State Flower · LC</div>
+        </div>
+        <div class="floating-card fc-bottom">
+          <div class="fc-species">Nardostachys jatamansi</div>
+          <div class="fc-meta">Himachal Pradesh</div>
+          <div class="fc-badge">Critically Endangered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION BAND -->
+<div class="mission-band">
+  <div class="mission-grid">
+    <div class="mission-emblem">
+      <div class="emblem-circle">
+        <div class="emblem-icon">🌿</div>
+      </div>
+      <div class="emblem-text">प्रकृति — परंपरा — समुदाय<br><small style="font-size:0.65rem;color:#4a8a6a;font-family:'DM Mono',monospace;letter-spacing:0.1em">NATURE · TRADITION · COMMUNITY</small></div>
+    </div>
+    <div>
+      <span class="section-tag" style="color:var(--turmeric)">Our Mission</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--cream);margin-bottom:1rem;line-height:1.2">Bridging <em style="color:var(--sage)">ecological science</em> with living traditional wisdom</h2>
+      <p style="font-size:0.9rem;line-height:1.8;color:var(--sage);margin-bottom:2rem">VanaSamvad brings together forest communities, Ayurvedic practitioners, tribal knowledge holders, researchers, and citizen scientists to build a sovereign, community-governed digital repository of biodiversity and traditional knowledge across Northern India and its Union Territories.</p>
+      <div class="mission-pillars">
+        <div class="pillar">
+          <span class="pillar-num">01</span>
+          <div class="pillar-title">Document</div>
+          <p class="pillar-text">Record species observations, habitat data, and traditional ecological knowledge in local languages with GPS tagging and seasonal metadata.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">02</span>
+          <div class="pillar-title">Protect</div>
+          <p class="pillar-text">Establish community IP rights over traditional knowledge through digital sovereignty protocols and Prior Informed Consent frameworks.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar-num">03</span>
+          <div class="pillar-title">Regenerate</div>
+          <p class="pillar-text">Use collective intelligence to identify threatened species, degraded habitats, and lost knowledge lineages needing urgent intervention.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="species">
+  <div class="container">
+    <span class="section-tag">Platform Capabilities</span>
+    <h2 class="section-title">Built for every <em>knowledge holder</em></h2>
+    <p class="section-desc">Whether you're a tribal herbalist in Arunachal, a forest guard in Corbett, or a university botanist in Delhi — VanaSamvad is designed for you.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon ic-green">🗺️</div>
+        <div class="feature-title">Geo-Tagged Species Mapping</div>
+        <p class="feature-text">Record species sightings with GPS coordinates, altitude, habitat type, and seasonal data. Works offline in remote areas — syncs when connected.</p>
+        <div class="feature-tags">
+          <span class="ftag">GPS Tagging</span>
+          <span class="ftag">Offline Mode</span>
+          <span class="ftag">Altitude Data</span>
+          <span class="ftag">Photo Upload</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-saffron">📜</div>
+        <div class="feature-title">Traditional Knowledge Archive</div>
+        <p class="feature-text">Document medicinal uses, seasonal practices, ritual ecology, and oral traditions in 22 scheduled languages with audio recording support.</p>
+        <div class="feature-tags">
+          <span class="ftag">22 Languages</span>
+          <span class="ftag">Audio Records</span>
+          <span class="ftag">IP Protection</span>
+          <span class="ftag">PIC Framework</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-blue">🔬</div>
+        <div class="feature-title">Scientific Verification Network</div>
+        <p class="feature-text">Community submissions reviewed by a distributed network of university experts, botanical survey officers, and wildlife biologists.</p>
+        <div class="feature-tags">
+          <span class="ftag">Peer Review</span>
+          <span class="ftag">BSI Network</span>
+          <span class="ftag">ZSI Linked</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-green">🌡️</div>
+        <div class="feature-title">Climate Change Monitoring</div>
+        <p class="feature-text">Track phenological shifts, range changes, and traditional calendars that reveal climate impacts invisble to satellite data — real-time alerts for policymakers.</p>
+        <div class="feature-tags">
+          <span class="ftag">Phenology</span>
+          <span class="ftag">Range Shift</span>
+          <span class="ftag">Policy Alerts</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-saffron">🏛️</div>
+        <div class="feature-title">Community Governance</div>
+        <p class="feature-text">Each community controls visibility and access to their knowledge. Tiered consent layers, ABS compliance tools, and benefit-sharing records.</p>
+        <div class="feature-tags">
+          <span class="ftag">Nagoya Protocol</span>
+          <span class="ftag">ABS Tools</span>
+          <span class="ftag">Data Sovereignty</span>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon ic-blue">📱</div>
+        <div class="feature-title">Low-Bandwidth Mobile App</div>
+        <p class="feature-text">Designed for 2G connectivity. Voice input in Hindi, Dogri, Kumaoni, Garhwali, Ladakhi, and Punjabi. Feature-phone compatible USSD fallback.</p>
+        <div class="feature-tags">
+          <span class="ftag">2G Ready</span>
+          <span class="ftag">Voice Input</span>
+          <span class="ftag">USSD Mode</span>
+          <span class="ftag">Hindi UI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONS -->
+<section class="regions" id="regions">
+  <div class="container">
+    <div class="regions-layout">
+      <div>
+        <span class="section-tag">Coverage Area</span>
+        <h2 class="section-title">States & Union<br><em>Territories</em></h2>
+        <p class="section-desc">From the glaciers of Siachen to the deserts of Thar, VanaSamvad covers 11 states and 3 UTs of northern India.</p>
+        <div class="region-list">
+          <div class="region-item active">
+            <div class="ri-icon">🏔️</div>
+            <div class="ri-info">
+              <div class="ri-name">Uttarakhand</div>
+              <div class="ri-meta">Himalayan · 4 biozones · High altitude</div>
+            </div>
+            <div class="ri-count">3,240<span>species</span></div>
+          </div>
+          <div class="region-item">
+            <div class="ri-icon">🌲</div>
+            <div class="ri-info">
+              <div class="ri-name">Himachal Pradesh</div>
+              <div class="ri-meta">Alpine · Sub-tropical · Cold desert</div>
+            </div>
+            <div class="ri-count">2,871<span>species</span></div>
+          </div>
+          <div class="region-item">
+            <div class="ri-icon">❄️</div>
+            <div class="ri-info">
+              <div class="ri-name">Jammu & Kashmir</div>
+              <div class="ri-meta">Temperate · Kashmir valley · Chenab</div>
+            </div>
+            <div class="ri-count">2,180<span>species</span></div>
+          </div>
+          <div class="region-item">
+            <div class="ri-icon">🏜️</div>
+            <div class="ri-info">
+              <div class="ri-name">Rajasthan</div>
+              <div class="ri-meta">Arid · Semi-arid · Aravallis</div>
+            </div>
+            <div class="ri-count">1,920<span>species</span></div>
+          </div>
+          <div class="region-item">
+            <div class="ri-icon">🌾</div>
+            <div class="ri-info">
+              <div class="ri-name">Uttar Pradesh</div>
+              <div class="ri-meta">Gangetic plain · Terai · Vindhyas</div>
+            </div>
+            <div class="ri-count">1,840<span>species</span></div>
+          </div>
+          <div class="region-item">
+            <div class="ri-icon">🏔️</div>
+            <div class="ri-info">
+              <div class="ri-name">Ladakh (UT)</div>
+              <div class="ri-meta">Cold desert · Trans-Himalayan</div>
+            </div>
+            <div class="ri-count">680<span>species</span></div>
+          </div>
+          <div class="region-item">
+            <div class="ri-icon">🌆</div>
+            <div class="ri-info">
+              <div class="ri-name">Delhi NCT (UT)</div>
+              <div class="ri-meta">Urban · Ridge forest · Yamuna floodplain</div>
+            </div>
+            <div class="ri-count">420<span>species</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="region-detail-card">
+        <div class="rdc-header">
+          <div class="rdc-state">Uttarakhand</div>
+          <div class="rdc-sub">DEVABHUMI — STATE OF THE GODS</div>
+        </div>
+        <div class="rdc-stats">
+          <div class="rdc-stat">
+            <div class="rdc-stat-num">3,240</div>
+            <div class="rdc-stat-label">Plant Species</div>
+          </div>
+          <div class="rdc-stat">
+            <div class="rdc-stat-num">596</div>
+            <div class="rdc-stat-label">TK Entries</div>
+          </div>
+          <div class="rdc-stat">
+            <div class="rdc-stat-num">127</div>
+            <div class="rdc-stat-label">Contributors</div>
+          </div>
+          <div class="rdc-stat">
+            <div class="rdc-stat-num">48</div>
+            <div class="rdc-stat-label">Threatened Spp.</div>
+          </div>
+        </div>
+        <div class="rdc-tags">
+          <span class="rdc-tag">Valley of Flowers</span>
+          <span class="rdc-tag">Kedarnath WLS</span>
+          <span class="rdc-tag">Jim Corbett NP</span>
+          <span class="rdc-tag">Rajaji Tiger</span>
+          <span class="rdc-tag">Nanda Devi BR</span>
+        </div>
+        <div class="species-preview">
+          <div class="sp-title">Recently Documented</div>
+          <div class="sp-list">
+            <div class="sp-item">
+              <div>
+                <div class="sp-name">Aconitum violaceum</div>
+                <div class="sp-common">Meetha Vish · Bachnak</div>
+              </div>
+              <span class="sp-status st-vu">VU</span>
+            </div>
+            <div class="sp-item">
+              <div>
+                <div class="sp-name">Podophyllum hexandrum</div>
+                <div class="sp-common">Bankakdi · Papri</div>
+              </div>
+              <span class="sp-status st-en">EN</span>
+            </div>
+            <div class="sp-item">
+              <div>
+                <div class="sp-name">Rhododendron arboreum</div>
+                <div class="sp-common">Buransh · Lali Guransh</div>
+              </div>
+              <span class="sp-status st-lc">LC</span>
+            </div>
+            <div class="sp-item">
+              <div>
+                <div class="sp-name">Taxus wallichiana</div>
+                <div class="sp-common">Himalayan Yew · Thuner</div>
+              </div>
+              <span class="sp-status st-en">EN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TK MODULE -->
+<section class="tk-module" id="knowledge">
+  <div class="container">
+    <span class="section-tag">Living Knowledge</span>
+    <h2 class="section-title">Traditional Knowledge <em>Categories</em></h2>
+    <p class="section-desc">Beyond Latin names and GPS coordinates — the stories, practices, and relationships that define human-nature bonds across millennia.</p>
+    <div class="tk-grid">
+      <div class="tk-card" data-category="चिकित्सा">
+        <div class="tk-card-category">Ethnomedicine</div>
+        <div class="tk-card-title">Medicinal Plants & Healing Practices</div>
+        <p class="tk-card-desc">Documentation of 4,800+ plant-based remedies across Ayurveda, Unani, Siddha, and tribal healing systems — including preparation methods, dosages, contraindications, and seasonal availability calendars.</p>
+        <div class="tk-meta">
+          <div class="tk-meta-item"><strong>4,823</strong>entries</div>
+          <div class="tk-meta-item"><strong>12</strong>healing traditions</div>
+          <div class="tk-meta-item"><strong>Hindi · Urdu · Dogri</strong>languages</div>
+        </div>
+      </div>
+      <div class="tk-card" data-category="कृषि">
+        <div class="tk-card-category">Agro-ecology</div>
+        <div class="tk-card-title">Traditional Farming & Seed Knowledge</div>
+        <p class="tk-card-desc">Baranaja farming systems, terrace ecology, indigenous seed varieties, water harvesting structures like kuhls and baoris, and seasonal agricultural calendars linked to stellar and ecological indicators.</p>
+        <div class="tk-meta">
+          <div class="tk-meta-item"><strong>1,240</strong>varieties</div>
+          <div class="tk-meta-item"><strong>230</strong>water systems</div>
+          <div class="tk-meta-item"><strong>Kumaoni · Garhwali</strong>languages</div>
+        </div>
+      </div>
+      <div class="tk-card" data-category="वन">
+        <div class="tk-card-category">Forest Ecology</div>
+        <div class="tk-card-title">Sacred Groves & Forest Governance</div>
+        <p class="tk-card-desc">Mapping of 3,000+ sacred groves (Dev vans), community forest governance systems, traditional fire management, non-timber forest product harvesting protocols and intergenerational ecological memory.</p>
+        <div class="tk-meta">
+          <div class="tk-meta-item"><strong>3,200+</strong>sacred groves</div>
+          <div class="tk-meta-item"><strong>Van Panchayats</strong>governance</div>
+          <div class="tk-meta-item"><strong>Oral traditions</strong>documented</div>
+        </div>
+      </div>
+      <div class="tk-card" data-category="पशु">
+        <div class="tk-card-category">Pastoralism</div>
+        <div class="tk-card-title">Transhumance & Animal Husbandry</div>
+        <p class="tk-card-desc">Migration routes of the Gaddis, Bakarwals, and Gujjars — traditional veterinary knowledge, breed diversity of hill cattle, and the ecological intelligence embedded in pastoral calendar systems.</p>
+        <div class="tk-meta">
+          <div class="tk-meta-item"><strong>180+</strong>migration routes</div>
+          <div class="tk-meta-item"><strong>40</strong>indigenous breeds</div>
+          <div class="tk-meta-item"><strong>Gaddiali · Gurjari</strong>languages</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="community">
+  <div class="container">
+    <span class="section-tag">Knowledge Holders</span>
+    <h2 class="section-title">Voices from the <em>field</em></h2>
+    <p class="section-desc">Our platform is only as rich as its contributors — traditional healers, forest guards, farmers, and researchers.</p>
+    <div class="community-grid">
+      <div class="comm-card">
+        <div class="comm-avatar">👩‍🌾</div>
+        <div class="comm-name">Savitri Devi</div>
+        <div class="comm-role">Herbalist · Pauri Garhwal</div>
+        <div class="comm-contrib">142 TK Entries</div>
+        <div class="comm-bar"><div class="comm-bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">👨‍🔬</div>
+        <div class="comm-name">Dr. Tashi Wangchuk</div>
+        <div class="comm-role">Amchi Practitioner · Leh</div>
+        <div class="comm-contrib">89 TK Entries</div>
+        <div class="comm-bar"><div class="comm-bar-fill" style="width:65%"></div></div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">🌿</div>
+        <div class="comm-name">Ramsingh Bakarwal</div>
+        <div class="comm-role">Pastoral guide · Kishtwar</div>
+        <div class="comm-contrib">203 Observations</div>
+        <div class="comm-bar"><div class="comm-bar-fill" style="width:92%"></div></div>
+      </div>
+      <div class="comm-card">
+        <div class="comm-avatar">🦅</div>
+        <div class="comm-name">Priya Bisht</div>
+        <div class="comm-role">Forest Guard · Corbett</div>
+        <div class="comm-contrib">317 Species Records</div>
+        <div class="comm-bar"><div class="comm-bar-fill" style="width:98%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRIBUTE -->
+<section class="upload-section" id="contribute">
+  <div class="container">
+    <div class="upload-layout">
+      <div>
+        <span class="section-tag">Join the Movement</span>
+        <h2 class="section-title">Add your <em>knowledge</em> to the commons</h2>
+        <p class="section-desc">Every observation, every recipe, every migration story enriches a shared living archive for future generations.</p>
+        <div class="upload-form">
+          <div class="upload-form-title">Submit a Record</div>
+          <div class="upload-form-sub">Contribute a species sighting or a piece of traditional knowledge</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input type="text" class="form-input" placeholder="Ramesh Kumar">
+            </div>
+            <div class="form-group">
+              <label class="form-label">District</label>
+              <select class="form-select">
+                <option>Select district…</option>
+                <option>Dehradun, Uttarakhand</option>
+                <option>Shimla, Himachal Pradesh</option>
+                <option>Leh, Ladakh (UT)</option>
+                <option>Srinagar, J&K</option>
+                <option>Jaipur, Rajasthan</option>
+                <option>Lucknow, Uttar Pradesh</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Record Type</label>
+              <select class="form-select">
+                <option>Species Observation</option>
+                <option>Medicinal Knowledge</option>
+                <option>Agricultural Practice</option>
+                <option>Sacred Grove / Forest</option>
+                <option>Pastoral Route</option>
+                <option>Water Body / System</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Local Name (vernacular)</label>
+              <input type="text" class="form-input" placeholder="e.g. Buransh, Meetha Vish…">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-textarea" placeholder="Describe what you observed, know, or want to share — in any language…"></textarea>
+          </div>
+          <div class="form-group">
+            <div class="upload-drop">
+              <span class="upload-drop-icon">📷</span>
+              <div class="upload-drop-text">Drop photos, audio recordings, or documents here</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.58rem;color:#9a9a88;margin-top:0.3rem">JPG · MP3 · PDF · Max 20MB</div>
+            </div>
+          </div>
+          <button class="btn-submit">Submit Contribution →</button>
+        </div>
+      </div>
+      <div class="upload-info">
+        <div class="info-block">
+          <div class="info-block-title">🤝 Who can contribute?</div>
+          <ul class="info-list">
+            <li>Traditional healers, Vaidyas, Hakims, and Amchis</li>
+            <li>Forest communities, Van Panchayat members, and tribals</li>
+            <li>Farmers, shepherds, fisherfolk with ecological knowledge</li>
+            <li>Naturalists, birdwatchers, and citizen scientists</li>
+            <li>Researchers, students, and conservation practitioners</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">🔒 Your rights are protected</div>
+          <ul class="info-list">
+            <li>You retain intellectual property over your traditional knowledge</li>
+            <li>Choose who can access each piece of knowledge — community only, researchers, or public</li>
+            <li>Nagoya Protocol and Biological Diversity Act 2002 compliant</li>
+            <li>Benefit-sharing records maintained for all commercial uses</li>
+            <li>Delete or modify your contributions at any time</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">🌐 Supported languages</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem">
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">हिंदी</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">ਪੰਜਾਬੀ</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">ਡੋਗਰੀ</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">کشمیری</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">Ladakhi</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">Kumaoni</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">Garhwali</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.65rem;background:rgba(45,90,61,0.08);color:var(--moss);padding:0.2rem 0.6rem;border-radius:2px">English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-circle">🌿</div>
+        <span class="footer-logo-text">VanaSamvad</span>
+      </div>
+      <p class="footer-tagline">A community-governed digital platform for biodiversity documentation and traditional knowledge preservation across Northern India and its Union Territories. Built with, by, and for the people of the land.</p>
+      <div style="margin-top:1.5rem;font-family:'Noto Serif Devanagari',serif;font-size:1rem;color:#4a6a50;line-height:1.6">
+        वृक्षो रक्षति रक्षितः<br>
+        <span style="font-family:'DM Mono',monospace;font-size:0.6rem;color:#3a5a40;letter-spacing:0.1em">The tree protects when protected</span>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <ul class="footer-links">
+        <li><a href="#">Species Database</a></li>
+        <li><a href="#">TK Repository</a></li>
+        <li><a href="#">Interactive Map</a></li>
+        <li><a href="#">Research Tools</a></li>
+        <li><a href="#">Mobile App</a></li>
+        <li><a href="#">API Access</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Regions</div>
+      <ul class="footer-links">
+        <li><a href="#">Uttarakhand</a></li>
+        <li><a href="#">Himachal Pradesh</a></li>
+        <li><a href="#">J&K · Ladakh</a></li>
+        <li><a href="#">Punjab · Haryana</a></li>
+        <li><a href="#">Rajasthan · UP</a></li>
+        <li><a href="#">Delhi NCT</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Governance</div>
+      <ul class="footer-links">
+        <li><a href="#">Community Charter</a></li>
+        <li><a href="#">IP & Data Rights</a></li>
+        <li><a href="#">ABS Policy</a></li>
+        <li><a href="#">Partner Institutes</a></li>
+        <li><a href="#">Advisory Council</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 VanaSamvad Community Platform · Open Source · CC BY-SA 4.0 · Data Sovereign</div>
+    <div class="footer-partners">
+      <span class="partner-badge">BSI Aligned</span>
+      <span class="partner-badge">ZSI Network</span>
+      <span class="partner-badge">CBD Compliant</span>
+      <span class="partner-badge">Nagoya Protocol</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Region items toggle
+  document.querySelectorAll('.region-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.region-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeSlideUp 0.6s ease both';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.feature-card, .pillar, .tk-card, .comm-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
